@@ -1,3 +1,7 @@
+🇬🇧 [English version](Overview)
+
+---
+
 # ImageArm
 
 **Optimiseur d'images batch pour macOS** — rapide, puissant, sans prise de tête.

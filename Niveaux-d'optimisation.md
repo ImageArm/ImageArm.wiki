@@ -1,3 +1,7 @@
+🇬🇧 [English version](Optimization-Levels)
+
+---
+
 # Niveaux d'optimisation
 
 ImageArm propose quatre niveaux prédéfinis qui équilibrent vitesse, qualité et taux de compression. Le niveau **Standard** convient à la majorité des usages.

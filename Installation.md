@@ -1,3 +1,7 @@
+🇬🇧 [English version](Setup)
+
+---
+
 # Installation
 
 ## Prérequis

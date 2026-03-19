@@ -1,3 +1,7 @@
+🇬🇧 [English version](Usage)
+
+---
+
 # Utilisation
 
 ## Démarrage rapide

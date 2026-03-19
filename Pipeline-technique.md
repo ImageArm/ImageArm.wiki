@@ -1,3 +1,7 @@
+🇬🇧 [English version](Technical-Pipeline)
+
+---
+
 # Pipeline technique
 
 Cette page décrit le fonctionnement interne d'ImageArm pour les utilisateurs curieux et les contributeurs.
