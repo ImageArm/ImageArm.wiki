@@ -10,7 +10,7 @@ ImageArm compresses images in bulk within seconds, leveraging best-in-class open
 
 ![ImageArm in action — 9 files, 5 formats, console open](capture-optimisation.png)
 
-*Ultra mode — 9 files across 5 different formats processed simultaneously. Real-time logs show every tool at work.*
+*Ultra mode — 9 files processed simultaneously. Real-time logs show every tool at work.*
 
 ---
 
@@ -20,7 +20,10 @@ ImageArm compresses images in bulk within seconds, leveraging best-in-class open
 |--------|-----------|-------------------|
 | **PNG** | Metal GPU · pngquant · oxipng · pngcrush | Optional |
 | **JPEG** | Metal HW encoder · mozjpeg | Optional |
-| **HEIF / HEIC** | Metal HW encoder | Optional |
+| **HEIF / HEIC** | Metal HW encoder (native ImageIO) | Optional |
+| **GIF** | gifsicle | Optional |
+| **TIFF** | tiffutil -lzw (built-in macOS) | No (LZW lossless) |
+| **AVIF** | Native macOS 14+ ImageIO | Optional |
 | **SVG** | svgo | No (vector optimization) |
 | **WebP** | cwebp | Optional |
 
@@ -36,6 +39,7 @@ ImageArm compresses images in bulk within seconds, leveraging best-in-class open
 - **Safe in-place replacement** — automatic backup, never overwrites directly
 - **Live log console** — real-time view of every pipeline step
 - **Instant cancellation** — stop optimization at any time with `Stop`
+- **Multi-language** — interface available in French, English, German, Dutch and Italian; defaults to English for unsupported languages
 
 ---
 
