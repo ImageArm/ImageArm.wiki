@@ -1,0 +1,78 @@
+# Installation
+
+## Prérequis
+
+- **macOS 14 Sonoma** ou supérieur
+- **Mac avec Apple Silicon** recommandé (M1/M2/M3/M4) pour l'accélération GPU Metal
+
+---
+
+## Téléchargement de l'application
+
+Téléchargez la dernière version depuis la [page Releases](../../releases) du dépôt.
+
+Décompressez l'archive et déplacez `ImageArm.app` dans votre dossier **Applications**.
+
+> Lors du premier lancement, macOS peut afficher un avertissement Gatekeeper.
+> Cliquez droit sur l'app → **Ouvrir** pour l'autoriser.
+
+---
+
+## Outils CLI (inclus dans l'application)
+
+Les outils d'optimisation sont **directement embarqués** dans le bundle de l'application. Aucune installation manuelle n'est nécessaire.
+
+L'onglet **Réglages → Outils** affiche quels outils sont actifs et leurs chemins exacts sur votre système.
+
+### Si vous développez depuis les sources
+
+En mode développement, ImageArm recherche les outils dans les chemins Homebrew standards. Installez ceux que vous souhaitez activer :
+
+```bash
+# PNG
+brew install pngquant oxipng pngcrush
+
+# JPEG
+brew install mozjpeg
+
+# SVG
+npm install -g svgo
+
+# WebP
+brew install webp
+```
+
+Tous les outils sont **optionnels** — ceux qui sont absents sont silencieusement ignorés. L'application fonctionne avec n'importe quelle combinaison installée.
+
+---
+
+## Action rapide Finder (optionnel)
+
+ImageArm peut s'intégrer dans le menu contextuel du Finder pour optimiser des images en un clic droit.
+
+```bash
+./install-finder-action.sh
+```
+
+Après installation : clic droit sur une image ou un dossier dans le Finder → **Actions rapides → Optimiser avec ImageArm**.
+
+---
+
+## Construire depuis les sources
+
+```bash
+git clone https://github.com/ImageArm/ImageArm.git
+cd ImageArm
+
+# Ouvrir dans Xcode
+open ImageArm.xcodeproj
+
+# Ou build en ligne de commande
+xcodebuild -project ImageArm.xcodeproj -scheme ImageArm build
+
+# Build release
+xcodebuild -project ImageArm.xcodeproj -scheme ImageArm -configuration Release build
+```
+
+> Le projet Xcode est généré via [xcodegen](https://github.com/yonaskolb/XcodeGen).
+> Après modification de `project.yml` : `xcodegen generate`
