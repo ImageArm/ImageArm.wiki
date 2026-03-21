@@ -11,11 +11,25 @@
 
 ---
 
-## Download
+## Via Homebrew (recommended)
 
-Download the latest version from the [Releases page](../../releases).
+The easiest way to install and keep ImageArm up to date:
 
-Unzip the archive and drag `ImageArm.app` into your **Applications** folder.
+```bash
+brew install --cask imagearm/tap/imagearm
+```
+
+To update to a new version:
+
+```bash
+brew upgrade --cask imagearm
+```
+
+---
+
+## Manual download
+
+Download the DMG from the [Releases page](../../releases), open it and drag `ImageArm.app` into your **Applications** folder.
 
 > On first launch, macOS may show a Gatekeeper warning.
 > Right-click the app → **Open** to allow it.

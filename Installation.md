@@ -11,11 +11,25 @@
 
 ---
 
-## Téléchargement de l'application
+## Via Homebrew (recommandé)
 
-Téléchargez la dernière version depuis la [page Releases](../../releases) du dépôt.
+La façon la plus simple d'installer et de maintenir ImageArm à jour :
 
-Décompressez l'archive et déplacez `ImageArm.app` dans votre dossier **Applications**.
+```bash
+brew install --cask imagearm/tap/imagearm
+```
+
+Pour mettre à jour vers une nouvelle version :
+
+```bash
+brew upgrade --cask imagearm
+```
+
+---
+
+## Téléchargement manuel
+
+Téléchargez le DMG depuis la [page Releases](../../releases), ouvrez-le et glissez `ImageArm.app` dans votre dossier **Applications**.
 
 > Lors du premier lancement, macOS peut afficher un avertissement Gatekeeper.
 > Cliquez droit sur l'app → **Ouvrir** pour l'autoriser.
