@@ -7,7 +7,7 @@
 ## Requirements
 
 - **macOS 14 Sonoma** or later
-- **Apple Silicon Mac** recommended (M1/M2/M3/M4) for Metal GPU acceleration
+- **Apple Silicon Mac** recommended (M1/M2/M3/M4/M5) for Metal GPU acceleration
 
 ---
 
