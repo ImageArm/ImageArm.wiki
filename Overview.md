@@ -36,6 +36,7 @@ ImageArm compresses images in bulk within seconds, leveraging best-in-class open
 - **4 optimization levels** — from Quick (lossless, ~1 s/image) to Ultra (extreme compression, ~20 s/image)
 - **Metal GPU** — PNG quantization and hardware JPEG/HEIF encoding on Apple Silicon
 - **Custom quality** — per-format fine-tuning in Preferences
+- **Metadata preservation** — toggle to keep EXIF, ICC color profiles and SVG comments (enabled by default)
 - **Safe in-place replacement** — automatic backup, never overwrites directly
 - **Live log console** — real-time view of every pipeline step
 - **Instant cancellation** — stop optimization at any time with `Stop`

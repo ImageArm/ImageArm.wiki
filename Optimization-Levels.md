@@ -40,9 +40,9 @@ Best balance between speed and results. Still lossless, but with more aggressive
 
 | Format | Tools | Metadata |
 |--------|-------|----------|
-| PNG | `oxipng -o4` | Stripped |
-| JPEG | `mozjpeg` progressive | Stripped |
-| WebP | `cwebp` lossless | Stripped |
+| PNG | `oxipng -o4` | Preserved by default¹ |
+| JPEG | `mozjpeg` progressive | Preserved by default¹ |
+| WebP | `cwebp` lossless | Preserved by default¹ |
 | SVG | `svgo --multipass` | — |
 
 Recommended for the vast majority of use cases: websites, apps, email attachments.
@@ -89,3 +89,13 @@ If presets don't match your exact needs, **Preferences** (`⌘,`) let you define
 - Quality slider from 30 to 100% for each format
 
 Custom settings **completely replace** the selected level for the affected formats.
+
+---
+
+## Metadata (EXIF, color profiles, comments)
+
+Since v1.4.0, a **"Preserve metadata"** toggle in Preferences → Files controls metadata preservation across all levels and all formats. **Enabled by default.**
+
+¹ Standard, High, and Ultra stripped metadata before v1.4.0. With the toggle on (default), metadata is now preserved. Disable the toggle to restore the old behavior.
+
+> **Limitation**: `pngquant` (used for lossy PNG) always includes `--strip`. If its output wins the competition, metadata will be stripped even with the toggle on.

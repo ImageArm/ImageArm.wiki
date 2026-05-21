@@ -40,9 +40,9 @@ Meilleur équilibre entre vitesse et résultats. Toujours lossless, mais avec de
 
 | Format | Outils | Métadonnées |
 |--------|--------|-------------|
-| PNG | `oxipng -o4` | Supprimées |
-| JPEG | `mozjpeg` progressive | Supprimées |
-| WebP | `cwebp` lossless | Supprimées |
+| PNG | `oxipng -o4` | Conservées par défaut¹ |
+| JPEG | `mozjpeg` progressive | Conservées par défaut¹ |
+| WebP | `cwebp` lossless | Conservées par défaut¹ |
 | SVG | `svgo --multipass` | — |
 
 Recommandé pour la grande majorité des usages : sites web, applications, envois par email.
@@ -89,3 +89,13 @@ Si les niveaux prédéfinis ne correspondent pas exactement à vos besoins, les 
 - Curseur de qualité de 30 à 100 % pour chaque format
 
 Les réglages personnalisés **remplacent entièrement** le niveau sélectionné pour les formats concernés.
+
+---
+
+## Métadonnées (EXIF, profils couleur, commentaires)
+
+Depuis la v1.4.0, un toggle **"Préserver les métadonnées"** dans Préférences → Fichiers contrôle la conservation des métadonnées sur tous les niveaux et tous les formats. **Activé par défaut.**
+
+¹ Niveaux Standard, Maximum et Ultra supprimaient les métadonnées avant la v1.4.0. Avec le toggle activé (défaut), elles sont désormais conservées. Désactivez le toggle pour retrouver l'ancien comportement.
+
+> **Limitation** : `pngquant` (utilisé en PNG lossy) inclut `--strip` de manière permanente. Si son résultat est le meilleur, les métadonnées seront supprimées même avec le toggle activé.

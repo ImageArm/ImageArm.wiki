@@ -36,6 +36,7 @@ ImageArm compresse vos images en lot en quelques secondes en s'appuyant sur les 
 - **4 niveaux d'optimisation** — de Rapide (lossless, ~1 s/image) à Ultra (compression extrême, ~20 s/image)
 - **GPU Metal** — quantification PNG et encodage JPEG/HEIF hardware sur Apple Silicon
 - **Qualité personnalisable** — réglages fins par format via les Préférences
+- **Préservation des métadonnées** — toggle pour conserver EXIF, profils couleur ICC et commentaires SVG (activé par défaut)
 - **Remplacement in-place sécurisé** — backup automatique, jamais d'écrasement direct
 - **Console de logs** — suivi en temps réel de chaque étape du pipeline
 - **Annulation instantanée** — arrêtez l'optimisation à tout moment avec `Stop`

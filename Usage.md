@@ -76,6 +76,11 @@ Open **Preferences** (`⌘,`) for advanced settings.
   - JPEG: enable lossy compression + quality slider (30–100%)
 - **Concurrent optimizations** — number of files processed in parallel: 2 / 4 / 8 / 16
 
+**Files section**
+
+- **Preserve original file dates** — restores source file timestamps after replacement
+- **Preserve metadata (EXIF, color profile)** — keeps EXIF data, ICC color profiles and SVG comments in optimized files. Enabled by default. Disable to strip metadata (historical behavior for Standard and above).
+
 ### Tools tab
 
 Lists all detected CLI tools with their status and path. For each missing tool, a **Copy install** button copies the install command to the clipboard.

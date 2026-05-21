@@ -76,6 +76,11 @@ Ouvrez les **Préférences** (`⌘,`) pour accéder aux réglages avancés.
   - JPEG : compression avec perte + curseur de qualité (30–100 %)
 - **Optimisations simultanées** — nombre de fichiers traités en parallèle : 2 / 4 / 8 / 16
 
+**Section Fichiers**
+
+- **Préserver les dates originales** — restaure les timestamps du fichier source après remplacement
+- **Préserver les métadonnées (EXIF, profil couleur)** — conserve les données EXIF, profils couleur ICC et commentaires SVG dans les fichiers optimisés. Activé par défaut. Désactivez-le si vous souhaitez le comportement historique (suppression des métadonnées pour les niveaux Standard et supérieurs).
+
 ### Onglet Outils
 
 Liste tous les outils CLI détectés sur votre système avec leur statut et chemin. Pour chaque outil absent, un bouton **Copier install** copie la commande d'installation dans le presse-papier.
