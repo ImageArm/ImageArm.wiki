@@ -7,7 +7,7 @@
 ## Prérequis
 
 - **macOS 14 Sonoma** ou supérieur
-- **Mac avec Apple Silicon** recommandé (M1/M2/M3/M4/M5) pour l'accélération GPU Metal
+- **Mac avec Apple Silicon** recommandé (M1/M2/M3/M4/M5) pour l'encodage matériel JPEG/HEIF
 
 ---
 
@@ -31,8 +31,11 @@ brew upgrade --cask imagearm
 
 Téléchargez le DMG depuis la [page Releases](../../releases), ouvrez-le et glissez `ImageArm.app` dans votre dossier **Applications**.
 
-> Lors du premier lancement, macOS peut afficher un avertissement Gatekeeper.
-> Cliquez droit sur l'app → **Ouvrir** pour l'autoriser.
+> L'application est signée, mais le DMG n'est pas notarisé : au premier lancement, macOS peut afficher un avertissement Gatekeeper.
+> - **macOS 14 Sonoma** : clic droit sur l'app → **Ouvrir**, puis confirmez **Ouvrir**.
+> - **macOS 15 et suivants** : si l'avertissement ne propose pas d'ouvrir l'app, allez dans **Réglages Système → Confidentialité et sécurité** et cliquez sur **Ouvrir quand même**.
+>
+> Cette étape n'est nécessaire qu'une fois. Homebrew reste la méthode recommandée.
 
 ---
 
@@ -40,18 +43,21 @@ Téléchargez le DMG depuis la [page Releases](../../releases), ouvrez-le et gli
 
 Les outils d'optimisation sont **directement embarqués** dans le bundle de l'application. Aucune installation manuelle n'est nécessaire.
 
-L'onglet **Réglages → Outils** affiche quels outils sont actifs et leurs chemins exacts sur votre système.
+L'onglet **Réglages → Outils** affiche quels outils sont actifs et leurs chemins exacts sur votre système. `tiffutil` (TIFF) et `iconutil` (ICNS) sont fournis par macOS ; HEIF et AVIF sont traités nativement par ImageIO, sans outil externe.
 
 ### Si vous développez depuis les sources
 
 En mode développement, ImageArm recherche les outils dans les chemins Homebrew standards. Installez ceux que vous souhaitez activer :
 
 ```bash
-# PNG
-brew install pngquant oxipng pngcrush
+# PNG (et ICNS)
+brew install pngquant oxipng
 
 # JPEG
 brew install mozjpeg
+
+# GIF
+brew install gifsicle
 
 # SVG
 npm install -g svgo

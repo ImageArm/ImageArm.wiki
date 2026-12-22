@@ -7,7 +7,7 @@
 ## Requirements
 
 - **macOS 14 Sonoma** or later
-- **Apple Silicon Mac** recommended (M1/M2/M3/M4/M5) for Metal GPU acceleration
+- **Apple Silicon Mac** recommended (M1/M2/M3/M4/M5) for hardware JPEG/HEIF encoding
 
 ---
 
@@ -31,8 +31,11 @@ brew upgrade --cask imagearm
 
 Download the DMG from the [Releases page](../../releases), open it and drag `ImageArm.app` into your **Applications** folder.
 
-> On first launch, macOS may show a Gatekeeper warning.
-> Right-click the app → **Open** to allow it.
+> The app is signed, but the DMG is not notarized: on first launch, macOS may show a Gatekeeper warning.
+> - **macOS 14 Sonoma**: right-click the app → **Open**, then confirm **Open**.
+> - **macOS 15 and later**: if the warning doesn't offer to open the app, go to **System Settings → Privacy & Security** and click **Open Anyway**.
+>
+> You only need to do this once. Homebrew remains the recommended method.
 
 ---
 
@@ -40,18 +43,21 @@ Download the DMG from the [Releases page](../../releases), open it and drag `Ima
 
 Optimization tools are **bundled directly** inside the application. No manual installation needed.
 
-The **Settings → Tools** tab shows which tools are active and their exact paths on your system.
+The **Settings → Tools** tab shows which tools are active and their exact paths on your system. `tiffutil` (TIFF) and `iconutil` (ICNS) ship with macOS; HEIF and AVIF are handled natively by ImageIO, with no external tool.
 
 ### If you're building from source
 
 In development mode, ImageArm searches for tools in standard Homebrew paths. Install whichever you want to enable:
 
 ```bash
-# PNG
-brew install pngquant oxipng pngcrush
+# PNG (and ICNS)
+brew install pngquant oxipng
 
 # JPEG
 brew install mozjpeg
+
+# GIF
+brew install gifsicle
 
 # SVG
 npm install -g svgo
@@ -72,7 +78,7 @@ ImageArm can integrate directly into the Finder context menu, letting you optimi
 ./install-finder-action.sh
 ```
 
-After installation: right-click any image or folder in Finder → **Quick Actions → Optimize with ImageArm**.
+After installation: right-click any image or folder in Finder → **Quick Actions → Optimiser avec ImageArm** (the action keeps its French name whatever your system language).
 
 ---
 

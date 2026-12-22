@@ -18,7 +18,7 @@ ImageArm compresses images in bulk within seconds, leveraging best-in-class open
 
 | Format | Tools used | Lossy compression |
 |--------|-----------|-------------------|
-| **PNG** | Metal GPU · pngquant · oxipng · pngcrush | Optional |
+| **PNG** | pngquant · oxipng | Optional |
 | **JPEG** | Metal HW encoder · mozjpeg | Optional |
 | **HEIF / HEIC** | Metal HW encoder (native ImageIO) | Optional |
 | **GIF** | gifsicle | Optional |
@@ -26,6 +26,7 @@ ImageArm compresses images in bulk within seconds, leveraging best-in-class open
 | **AVIF** | Native macOS 14+ ImageIO | Optional |
 | **SVG** | svgo | No (vector optimization) |
 | **WebP** | cwebp | Optional |
+| **ICNS** | iconutil (built-in macOS) · oxipng | No (lossless) |
 
 ---
 
@@ -34,13 +35,15 @@ ImageArm compresses images in bulk within seconds, leveraging best-in-class open
 - **Drag & drop** — drop an entire folder or a Finder selection
 - **Competitive pipeline** — multiple tools compete, smallest result wins
 - **4 optimization levels** — from Quick (lossless, ~1 s/image) to Ultra (extreme compression, ~20 s/image)
-- **Metal GPU** — PNG quantization and hardware JPEG/HEIF encoding on Apple Silicon
-- **Custom quality** — per-format fine-tuning in Preferences
+- **Native macOS encoding** — JPEG, HEIF and AVIF re-encoded via ImageIO (Apple Silicon hardware encoder for JPEG and HEIF)
+- **Custom quality** — PNG and JPEG fine-tuning in Settings
 - **Metadata preservation** — toggle to keep EXIF, ICC color profiles and SVG comments (enabled by default)
-- **Safe in-place replacement** — automatic backup, never overwrites directly
+- **Safe in-place replacement** — automatic backup, original sent to the Trash, never overwrites directly
 - **Live log console** — real-time view of every pipeline step
-- **Instant cancellation** — stop optimization at any time with `Stop`
-- **Multi-language** — interface available in French, English, German, Dutch and Italian; defaults to English for unsupported languages
+- **Instant cancellation** — stop optimization at any time with `Stop` (`⌘.`); interrupted files go back to waiting
+- **Customizable toolbar** — rearrange it or hide it (`⌥⌘T`): every action also lives in the **Optimization** menu
+- **Completion sound** — can be turned off in Settings
+- **Multi-language** — interface available in French, English, German, Dutch and Italian, following your macOS preferred languages
 
 ---
 
@@ -48,6 +51,7 @@ ImageArm compresses images in bulk within seconds, leveraging best-in-class open
 
 | Page | Description |
 |------|-------------|
+| [What's New](What's-New) | Changes since v1.5.1 |
 | [Setup](Setup) | Requirements and installation |
 | [Usage](Usage) | Full interface guide |
 | [Optimization Levels](Optimization-Levels) | The 4 levels explained |

@@ -20,15 +20,15 @@ Fichier original
       └─▶ Outil C ──▶ candidat C (420 Ko)  ─┘
 ```
 
-Si aucun candidat ne fait mieux que l'original, le fichier est marqué **Déjà optimal** et n'est pas modifié.
+Si aucun candidat ne fait mieux que l'original, le fichier est marqué **optimal** et n'est pas modifié.
 
 La console d'ImageArm affiche ces comparaisons en temps réel :
 
 ```
-[2/4] paysage-nature.png : pngquant...
+[1/2] paysage-nature.png : pngquant...
   meilleur résultat : 282 ko (vs 1,2 Mo)
-[3/4] paysage-nature.png : oxipng...
-  meilleur résultat : 420 ko (vs 445 ko)
+[2/2] paysage-nature.png : oxipng...
+  meilleur résultat : 268 ko (vs 282 ko)
 ```
 
 ---
@@ -40,13 +40,13 @@ La console d'ImageArm affiche ces comparaisons en temps réel :
 ```
 Original
   │
-  ├─ [Maximum/Ultra] ──▶ Metal GPU quantize (compute shader Bayer + bruit bleu)
-  ├─ [Maximum/Ultra] ──▶ pngquant (quantification lossy)
-  ├─ [tous niveaux]  ──▶ oxipng (recompression lossless)
-  └─ [Maximum/Ultra] ──▶ pngcrush (sélection de filtre, -brute en Ultra)
+  ├─ [Maximum/Ultra] ──▶ pngquant (quantification lossy, qualité 60–85 / 45–75)
+  └─ [tous niveaux]  ──▶ oxipng sur le meilleur candidat (-o2 / -o4 / -o6 / -o6)
            │
            └──▶ keepBest() à chaque étape → fichier le plus petit gagne
 ```
+
+> Depuis la v1.3.0, la quantification GPU Metal et `pngcrush` ne font plus partie du pipeline PNG : sur un benchmark de 50 images, ni `pngcrush` ni la quantification GPU n'ont produit le plus petit fichier (0/50), cette dernière donnant des fichiers 68 % plus lourds.
 
 ### JPEG
 
@@ -70,6 +70,35 @@ Original
            └──▶ keepBest()
 ```
 
+### GIF
+
+```
+Original ──▶ gifsicle (--optimize=1/2/3, --lossy=80 en Maximum, --lossy=120 en Ultra)
+         ──▶ résultat si plus petit
+```
+
+### TIFF
+
+```
+Original ──▶ tiffutil -lzw (recompression LZW lossless, intégré macOS)
+         ──▶ résultat si plus petit
+```
+
+### AVIF
+
+```
+Original
+  │
+  ├─ [Maximum/Ultra] ──▶ ImageIO lossy (qualité 65 / 45)
+  └─ [tous niveaux]  ──▶ ImageIO qualité maximale
+           │
+           └──▶ keepBest()
+```
+
+AVIF est encodé nativement par ImageIO (`CGImageDestination`, macOS 14+), sans outil externe.
+
+> HEIF/HEIC et AVIF : un fichier à plusieurs images (animation, rafale) ou portant des données auxiliaires (gain map HDR, profondeur, masques Portrait) est **laissé intact** — le ré-encodage ImageIO n'écrit que l'image principale.
+
 ### SVG
 
 ```
@@ -83,17 +112,35 @@ Original ──▶ cwebp (lossless en Rapide/Standard, lossy en Maximum/Ultra)
          ──▶ résultat si plus petit
 ```
 
+### ICNS
+
+```
+Original.icns
+  │
+  ├─ iconutil -c iconset  ──▶ dossier .iconset (un PNG par taille)
+  ├─ oxipng sur chaque PNG (-o2 / -o4 / -o6 / -o6)
+  └─ iconutil -c icns     ──▶ nouvel .icns
+           │
+           └──▶ résultat si plus petit
+```
+
+Outils natifs macOS + `oxipng`. Un `.icns` legacy sans ressource PNG est ignoré.
+
 ---
 
 ## GPU Metal
 
-`GPUProcessor` exploite deux capacités hardware d'Apple Silicon :
+`GPUProcessor` ne sert plus qu'au **ré-encodage JPEG, HEIF et AVIF**, via ImageIO (`CGImageDestination`). Sur Apple Silicon, le media engine encode JPEG et HEIF directement en hardware.
 
-**Pour PNG** — un compute shader Metal implémente la quantification de couleurs avec dithering Bayer combiné à du bruit bleu, en virgule flottante 16 bits. Le shader tourne entièrement sur le GPU, libérant les cœurs CPU pour les autres fichiers traités en parallèle.
+| Format | Passe avec perte | Passe qualité max |
+|--------|------------------|-------------------|
+| JPEG | Maximum/Ultra (80 / 70), ou qualité personnalisée | — |
+| HEIF | Maximum/Ultra (80 / 70) | Tous niveaux |
+| AVIF | Maximum/Ultra (65 / 45) | Tous niveaux |
 
-**Pour JPEG et HEIF** — le media engine d'Apple Silicon encode les images directement en hardware via `CGImageDestination`, avec une vitesse d'encodage bien supérieure au logiciel.
+La quantification PNG par compute shader Metal a été retirée en v1.3.0 (voir plus haut).
 
-> Le GPU n'est activé qu'aux niveaux **Maximum** et **Ultra**. Sur Mac Intel, `GPUProcessor` se replie automatiquement sur les outils CPU.
+> Si aucun GPU Metal n'est disponible, `GPUProcessor` est désactivé : JPEG se limite à `mozjpeg`, et HEIF/AVIF ne sont pas modifiés.
 
 ---
 
@@ -101,7 +148,9 @@ Original ──▶ cwebp (lossless en Rapide/Standard, lossy en Maximum/Ultra)
 
 ImageArm traite plusieurs images simultanément via un pool de concurrence configurable (2 / 4 / 8 / 16 fichiers). L'implémentation utilise un pattern **producteur-consommateur** avec Swift `TaskGroup` : les nouvelles tâches ne sont soumises que lorsqu'un slot se libère, évitant la surcharge mémoire sur de gros lots.
 
-L'annulation se propage instantanément à toutes les tâches via la coopération Swift Concurrency (`Task.isCancelled` vérifié entre chaque étape du pipeline).
+L'annulation se propage instantanément à toutes les tâches via la coopération Swift Concurrency (`Task.isCancelled` vérifié entre chaque étape du pipeline) ; le processus de l'outil en cours est arrêté. Un fichier interrompu repasse **En attente**.
+
+Chaque fichier est réservé par le lot qui le traite : un dépôt pendant un traitement, ou un **Ré-optimiser**, ne relance jamais un fichier déjà en file ou en cours. Après un **Stop**, un nouveau lot attend la fin des tâches annulées avant de démarrer.
 
 ---
 
@@ -115,7 +164,11 @@ L'annulation se propage instantanément à toutes les tâches via la coopératio
 5. trashItem(.imagearm.backup)            ← corbeille (récupérable)
 ```
 
+Pour les formats à outil unique (GIF, TIFF, SVG, WebP, ICNS), l'outil lit l'original et écrit dans un fichier temporaire distinct (`*.imagearm.<ext>`) ; les étapes 3 à 5 sont identiques.
+
 Si l'étape 4 échoue et que l'original n'est plus à sa place, le backup est automatiquement restauré. Les fichiers temporaires (`*.imagearm.*`) sont nettoyés à la fin de chaque traitement, qu'il y ait succès ou échec.
+
+Si le fichier déposé est un **lien symbolique**, ImageArm travaille sur sa cible : elle suit les étapes ci-dessus (original à la Corbeille) et le lien reste intact.
 
 ---
 
@@ -124,9 +177,11 @@ Si l'étape 4 échoue et que l'original n'est plus à sa place, le backup est au
 `ToolManager` cherche chaque outil dans l'ordre suivant :
 
 1. `Contents/MacOS/` du bundle (outils embarqués dans l'app)
-2. `/opt/homebrew/bin` (Apple Silicon Homebrew)
-3. `/usr/local/bin` (Intel Homebrew)
-4. `/opt/homebrew/opt/mozjpeg/bin` (mozjpeg keg-only)
-5. `/usr/local/opt/mozjpeg/bin`
+2. `tools/bin` du répertoire courant (développement)
+3. `/opt/homebrew/bin` (Apple Silicon Homebrew)
+4. `/usr/local/bin` (Intel Homebrew)
+5. `/opt/local/bin` (MacPorts)
+6. `/usr/bin` (`tiffutil`, `iconutil`)
+7. `/opt/homebrew/opt/mozjpeg/bin`, `/usr/local/opt/mozjpeg/bin`, `/opt/local/opt/mozjpeg/bin` (mozjpeg keg-only)
 
 Les outils absents sont silencieusement ignorés — le pipeline s'adapte au sous-ensemble disponible sans jamais planter.
