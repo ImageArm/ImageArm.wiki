@@ -48,6 +48,8 @@ Original
 
 > Since v1.3.0, Metal GPU quantization and `pngcrush` are no longer part of the PNG pipeline: on a 50-image benchmark, neither `pngcrush` nor GPU quantization ever produced the smallest file (0/50), the latter yielding files 68% larger.
 
+> An animated PNG (APNG) skips `pngquant`, which would keep only its first frame. After `pngquant`, the author, text entries, Exif and resolution are copied back when "Preserve metadata" is on.
+
 ### JPEG
 
 ```
@@ -97,7 +99,7 @@ Original
 
 AVIF is encoded natively by ImageIO (`CGImageDestination`, macOS 14+), with no external tool.
 
-> HEIF/HEIC and AVIF: a multi-image file (animation, burst) or one carrying auxiliary data (HDR gain map, depth, Portrait mattes) is **left untouched** — ImageIO re-encoding only writes the main image.
+> JPEG, HEIF/HEIC and AVIF: a multi-image file (animation, burst) or one carrying auxiliary data (HDR gain map, depth, Portrait mattes, motion photo video) is **left untouched** — re-encoding would only write the main image. The only exception is the plain preview a camera attaches to its JPEGs, which is removed.
 
 ### SVG
 
@@ -170,6 +172,8 @@ If step 4 fails and the original is no longer in place, the backup is automatica
 
 If the dropped file is a **symbolic link**, ImageArm works on its target: the target goes through the steps above (original to the Trash) and the link stays intact.
 
+The optimized file takes over the original's access permissions, sharing (ACLs) and Finder tags. A locked file is reported as failed and is not modified.
+
 ---
 
 ## CLI tool detection
@@ -177,7 +181,7 @@ If the dropped file is a **symbolic link**, ImageArm works on its target: the ta
 `ToolManager` searches for each tool in the following order:
 
 1. `Contents/MacOS/` of the app bundle (tools bundled with the app)
-2. `tools/bin` in the current directory (development)
+2. `tools/bin` in the current directory (development only: ignored by the installed app since v1.7.1)
 3. `/opt/homebrew/bin` (Apple Silicon Homebrew)
 4. `/usr/local/bin` (Intel Homebrew)
 5. `/opt/local/bin` (MacPorts)

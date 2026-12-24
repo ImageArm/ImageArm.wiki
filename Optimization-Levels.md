@@ -118,4 +118,4 @@ Since v1.4.0, a **"Preserve metadata"** toggle in Settings → Files controls me
 
 ¹ Standard, Maximum, and Ultra stripped metadata before v1.4.0. With the toggle on (default), metadata is now preserved. Disable the toggle to restore the old behavior.
 
-> **Limitation**: `pngquant` (used for lossy PNG) always includes `--strip`. If its output wins the competition, metadata will be stripped even with the toggle on.
+Since v1.7.1, PNGs reduced by `pngquant` also keep the author, text entries, Exif and resolution; their colors may be converted to sRGB. With the toggle off, photo orientation is still kept.

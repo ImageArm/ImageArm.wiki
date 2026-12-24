@@ -48,6 +48,8 @@ Original
 
 > Depuis la v1.3.0, la quantification GPU Metal et `pngcrush` ne font plus partie du pipeline PNG : sur un benchmark de 50 images, ni `pngcrush` ni la quantification GPU n'ont produit le plus petit fichier (0/50), cette dernière donnant des fichiers 68 % plus lourds.
 
+> Un PNG animé (APNG) ne passe pas par `pngquant`, qui n'en garderait que la première image. Après `pngquant`, l'auteur, les textes, l'Exif et la résolution sont recopiés si « Préserver les métadonnées » est activé.
+
 ### JPEG
 
 ```
@@ -97,7 +99,7 @@ Original
 
 AVIF est encodé nativement par ImageIO (`CGImageDestination`, macOS 14+), sans outil externe.
 
-> HEIF/HEIC et AVIF : un fichier à plusieurs images (animation, rafale) ou portant des données auxiliaires (gain map HDR, profondeur, masques Portrait) est **laissé intact** — le ré-encodage ImageIO n'écrit que l'image principale.
+> JPEG, HEIF/HEIC et AVIF : un fichier à plusieurs images (animation, rafale) ou portant des données auxiliaires (gain map HDR, profondeur, masques Portrait, vidéo d'une photo animée) est **laissé intact** — le ré-encodage n'écrirait que l'image principale. Seule exception : le simple aperçu qu'un appareil photo joint à ses JPEG, qui est retiré.
 
 ### SVG
 
@@ -170,6 +172,8 @@ Si l'étape 4 échoue et que l'original n'est plus à sa place, le backup est au
 
 Si le fichier déposé est un **lien symbolique**, ImageArm travaille sur sa cible : elle suit les étapes ci-dessus (original à la Corbeille) et le lien reste intact.
 
+Le fichier optimisé reprend les droits d'accès, les partages (ACL) et les étiquettes du Finder de l'original. Un fichier verrouillé est signalé en échec et n'est pas modifié.
+
 ---
 
 ## Détection des outils CLI
@@ -177,7 +181,7 @@ Si le fichier déposé est un **lien symbolique**, ImageArm travaille sur sa cib
 `ToolManager` cherche chaque outil dans l'ordre suivant :
 
 1. `Contents/MacOS/` du bundle (outils embarqués dans l'app)
-2. `tools/bin` du répertoire courant (développement)
+2. `tools/bin` du répertoire courant (développement uniquement : l'app installée l'ignore depuis la v1.7.1)
 3. `/opt/homebrew/bin` (Apple Silicon Homebrew)
 4. `/usr/local/bin` (Intel Homebrew)
 5. `/opt/local/bin` (MacPorts)

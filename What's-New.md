@@ -8,6 +8,19 @@ What changed in ImageArm since v1.5.1. Technical details for each version are on
 
 ---
 
+## v1.7.1 — December 24, 2026
+
+HDR, animated and depth photos are no longer damaged, and images keep their orientation.
+
+- **HDR, depth and motion photos** — a JPEG carrying an HDR gain map, depth data, several images or a video is now left untouched, as HEIC and AVIF have been since 1.6.3. The plain preview a camera attaches to its JPEGs does not prevent optimization; it is then removed.
+- **Orientation** — when metadata is removed, a photo taken upright stays upright, in JPEG, HEIC, AVIF, PNG and WebP.
+- **PNG** — an animation keeps all its frames on Maximum and Ultra. "Preserve metadata" now does keep the author, text entries, Exif and resolution.
+- **Permissions and tags** — the optimized image keeps the original's access permissions, sharing settings and Finder tags.
+- **Locked or damaged files** — they are shown as failed and are not modified. Leftovers from a crash no longer prevent an image from being optimized.
+- **List and results** — a file removed before its turn is no longer processed, failures are no longer counted as optimized, savings stay displayed after a re-optimization with no effect, and the completion sound plays only once, when everything is done.
+- **Console** — it keeps following the last line beyond 500 lines.
+- **Security** — the installed app no longer runs a tool found in the folder it is launched from.
+
 ## v1.7.0 — December 21, 2026
 
 - **Completion sound can be turned off** — new **Sound** section in Settings: uncheck "Play a sound when processing finishes" to work in silence. The sound stays on by default.

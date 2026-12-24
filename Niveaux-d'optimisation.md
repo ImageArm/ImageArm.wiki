@@ -118,4 +118,4 @@ Depuis la v1.4.0, un toggle **"Préserver les métadonnées"** dans Réglages �
 
 ¹ Niveaux Standard, Maximum et Ultra supprimaient les métadonnées avant la v1.4.0. Avec le toggle activé (défaut), elles sont désormais conservées. Désactivez le toggle pour retrouver l'ancien comportement.
 
-> **Limitation** : `pngquant` (utilisé en PNG lossy) inclut `--strip` de manière permanente. Si son résultat est le meilleur, les métadonnées seront supprimées même avec le toggle activé.
+Depuis la v1.7.1, les PNG réduits par `pngquant` gardent aussi l'auteur, les textes, l'Exif et la résolution ; leurs couleurs peuvent être converties en sRGB. Toggle désactivé, l'orientation des photos est tout de même conservée.

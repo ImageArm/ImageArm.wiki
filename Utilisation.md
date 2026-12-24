@@ -112,7 +112,7 @@ Ouvrez les **Réglages** (`⌘,`) pour accéder aux réglages avancés.
 **Section Fichiers**
 
 - **Préserver les dates originales** — restaure les timestamps du fichier source après remplacement
-- **Préserver les métadonnées (EXIF, profil couleur)** — conserve les données EXIF, profils couleur ICC et commentaires SVG dans les fichiers optimisés. Activé par défaut. Désactivez-le si vous souhaitez le comportement historique (suppression des métadonnées pour les niveaux Standard et supérieurs).
+- **Préserver les métadonnées (EXIF, profil couleur)** — conserve les données EXIF, profils couleur ICC et commentaires SVG dans les fichiers optimisés. Activé par défaut. Désactivez-le si vous souhaitez le comportement historique (suppression des métadonnées pour les niveaux Standard et supérieurs) ; l'orientation des photos est gardée dans tous les cas.
 
 **Section Son**
 
@@ -145,5 +145,7 @@ Si une erreur survient entre les étapes 1 et 2, le backup est automatiquement r
 Quelques cas particuliers :
 
 - **Lien symbolique** — la cible suit le même parcours (backup, remplacement, original à la Corbeille) ; le lien lui-même n'est pas modifié.
-- **HEIC / AVIF à plusieurs images** — un fichier animé, ou une photo portant une gain map HDR ou des données de profondeur, est laissé intact : le ré-encodage n'en conserverait que l'image principale.
+- **JPEG / HEIC / AVIF à plusieurs images** — un fichier animé, ou une photo portant une gain map HDR, des données de profondeur ou une vidéo, est laissé intact : le ré-encodage n'en conserverait que l'image principale. Le simple aperçu joint par un appareil photo à ses JPEG est, lui, retiré.
+- **Droits et étiquettes** — l'image optimisée garde les droits d'accès, les partages et les étiquettes du Finder de l'original.
+- **Fichier verrouillé ou abîmé** — il est affiché en échec et n'est pas modifié.
 - **ICNS legacy** — un `.icns` sans ressource PNG ne peut pas être recompressé ; il est laissé tel quel.

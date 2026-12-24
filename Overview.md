@@ -38,6 +38,7 @@ ImageArm compresses images in bulk within seconds, leveraging best-in-class open
 - **Native macOS encoding** — JPEG, HEIF and AVIF re-encoded via ImageIO (Apple Silicon hardware encoder for JPEG and HEIF)
 - **Custom quality** — PNG and JPEG fine-tuning in Settings
 - **Metadata preservation** — toggle to keep EXIF, ICC color profiles and SVG comments (enabled by default)
+- **Permissions and tags kept** — access permissions, sharing and Finder tags copied to the optimized image
 - **Safe in-place replacement** — automatic backup, original sent to the Trash, never overwrites directly
 - **Live log console** — real-time view of every pipeline step
 - **Instant cancellation** — stop optimization at any time with `Stop` (`⌘.`); interrupted files go back to waiting

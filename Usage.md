@@ -112,7 +112,7 @@ Open **Settings** (`⌘,`) for advanced settings.
 **Files section**
 
 - **Preserve original file dates** — restores source file timestamps after replacement
-- **Preserve metadata (EXIF, color profile)** — keeps EXIF data, ICC color profiles and SVG comments in optimized files. Enabled by default. Disable to strip metadata (historical behavior for Standard and above).
+- **Preserve metadata (EXIF, color profile)** — keeps EXIF data, ICC color profiles and SVG comments in optimized files. Enabled by default. Disable to strip metadata (historical behavior for Standard and above); photo orientation is kept in all cases.
 
 **Sound section**
 
@@ -145,5 +145,7 @@ If an error occurs between steps 1 and 2, the backup is automatically restored. 
 A few special cases:
 
 - **Symbolic link** — the target goes through the same steps (backup, replacement, original to the Trash); the link itself is not modified.
-- **Multi-image HEIC / AVIF** — an animated file, or a photo carrying an HDR gain map or depth data, is left untouched: re-encoding would keep only the main image.
+- **Multi-image JPEG / HEIC / AVIF** — an animated file, or a photo carrying an HDR gain map, depth data or a video, is left untouched: re-encoding would keep only the main image. The plain preview a camera attaches to its JPEGs is removed.
+- **Permissions and tags** — the optimized image keeps the original's access permissions, sharing settings and Finder tags.
+- **Locked or damaged file** — it is shown as failed and is not modified.
 - **Legacy ICNS** — an `.icns` without PNG resources cannot be recompressed; it is left as is.
